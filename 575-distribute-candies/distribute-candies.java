@@ -1,9 +1,16 @@
 class Solution {
     public int distributeCandies(int[] candyType) {
-        Set<Integer> uniqueTypes = new HashSet<>();
-        for (int type : candyType) {
-            uniqueTypes.add(type);
+        Arrays.sort(candyType);
+        
+        int uniqueCount = 1;
+        int maxAllowed = candyType.length / 2;
+
+        for (int i = 1; i < candyType.length && uniqueCount < maxAllowed; i++) {
+            if (candyType[i] != candyType[i - 1]) {
+                uniqueCount++;
+            }
         }
-        return Math.min(uniqueTypes.size(), candyType.length / 2);
+
+        return uniqueCount;
     }
 }
