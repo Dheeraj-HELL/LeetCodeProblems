@@ -22,7 +22,7 @@ class Solution {
         queue.offer(root);
         while(!queue.isEmpty()){
             int level=queue.size();
-            Double averageLevel=0.00000;
+            double averageLevel=0;
             for(int i=0; i<level; i++){
                 TreeNode currNode=queue.poll();
                 if(currNode.left!=null) queue.offer(currNode.left);
