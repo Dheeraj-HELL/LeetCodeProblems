@@ -24,9 +24,10 @@ class Solution {
             int level=queue.size();
             List<Integer> subList= new ArrayList<Integer>();
             for(int i=0; i<level; i++){
-                if(queue.peek().left!=null) queue.offer(queue.peek().left);
-                if(queue.peek().right!=null) queue.offer(queue.peek().right);
-                subList.add(queue.poll().val);
+                TreeNode currNode=queue.poll();
+                if(currNode.left!=null) queue.offer(currNode.left);
+                if(currNode.right!=null) queue.offer(currNode.right);
+                subList.add(currNode.val);
             }
             wrapList.add(subList);
         }
