@@ -18,7 +18,7 @@ class Solution {
        
         Queue<TreeNode> queue = new LinkedList<TreeNode>();
 
-        if(root == null) return false;
+        if(root == null) return true;
 
         queue.offer(root.left);
         queue.offer(root.right);
