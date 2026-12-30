@@ -30,19 +30,4 @@ public class Solution {
         }
         return null;
     }
-    public void printResult(ListNode head){
-        if(head==null){
-            System.out.println("no cycle");
-            return;
-        }
-        ListNode temp=head;
-        ListNode node=detectCycle(head);
-        int pos=0;
-        while(temp!=node){
-            
-            pos++;
-            temp=temp.next;
-        }
-        System.out.println("tail connects to node index "+pos);
-    }
 }
