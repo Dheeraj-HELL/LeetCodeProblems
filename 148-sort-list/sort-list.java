@@ -14,56 +14,34 @@ class Solution {
             return head;
         }
 
-        int n = 0;
-        for (ListNode curr = head; curr != null; curr = curr.next) {
-            n++;
+        ListNode slow = head;
+        ListNode fast = head.next;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
         }
 
-        ListNode dummy = new ListNode(0, head);
+        ListNode mid = slow.next;
+        slow.next = null;
 
-        for (int size = 1; size < n; size <<= 1) {
-            ListNode prev = dummy;
-            ListNode curr = dummy.next;
-
-            while (curr != null) {
-                ListNode left = curr;
-                ListNode right = split(left, size);
-                curr = split(right, size);
-
-                prev = merge(left, right, prev);
-            }
-        }
-
-        return dummy.next;
+        return merge(sortList(head), sortList(mid));
     }
 
-    private ListNode split(ListNode head, int size) {
-        if (head == null) {
-            return null;
-        }
-        for (int i = 1; i < size && head.next != null; i++) {
-            head = head.next;
-        }
-        ListNode next = head.next;
-        head.next = null;
-        return next;
-    }
+    private ListNode merge(ListNode l1, ListNode l2) {
+        ListNode dummy = new ListNode(0);
+        ListNode tail = dummy;
 
-    private ListNode merge(ListNode l1, ListNode l2, ListNode prev) {
         while (l1 != null && l2 != null) {
             if (l1.val <= l2.val) {
-                prev.next = l1;
+                tail.next = l1;
                 l1 = l1.next;
             } else {
-                prev.next = l2;
+                tail.next = l2;
                 l2 = l2.next;
             }
-            prev = prev.next;
+            tail = tail.next;
         }
-        prev.next = (l1 != null) ? l1 : l2;
-        while (prev.next != null) {
-            prev = prev.next;
-        }
-        return prev;
+        tail.next = (l1 != null) ? l1 : l2;
+        return dummy.next;
     }
 }
